@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="CasoEstudio2/CasoEstudio2.csproj" />
+  <Project Path="Inventory.API.BLL/Inventory.API.BLL.csproj" Id="01e3dd53-4b61-4a60-b565-d70d66ca3c21" />
+  <Project Path="Inventory.API.DAL/Inventory.API.DAL.csproj" Id="95227cdd-110e-4f75-9602-387be60866ce" />
+  <Project Path="Inventory.API/Inventory.API.csproj" Id="de853f0f-d774-49d4-b647-c2960d3a868b" />
+  <Project Path="Orders.API.BLL/Orders.API.BLL.csproj" Id="bf4cbba0-77c3-4289-8567-f9cb955c4937" />
+  <Project Path="Orders.API.DAL/Orders.API.DAL.csproj" Id="b38b4c9d-1724-486f-8036-7e301803dcbd" />
+  <Project Path="Orders.API/Orders.API.csproj" Id="850600b3-3d41-4bc9-afb8-4f4129217243" />
+</Solution>
