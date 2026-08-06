@@ -52,5 +52,12 @@ namespace Orders.API.DAL.Repositorios
 
             return await _context.SaveChangesAsync() > 0;
         }
+
+        public async Task<DetalleOrden?> ObtenerDetallePorOrdenIdAsync(int idOrden)
+        {
+            return await _context.DetalleOrdenes
+                .AsNoTracking()
+                .FirstOrDefaultAsync(d => d.IdOrden == idOrden);
+        }
     }
 }

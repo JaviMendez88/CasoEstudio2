@@ -8,6 +8,8 @@ namespace Orders.API.BLL.Servicios
 
         Task<DetalleOrdenDTO?> ObtenerDetallePorIdAsync(int id);
 
+        Task<DetalleOrdenDTO?> ObtenerDetallePorOrdenIdAsync(int idOrden);
+
         Task<bool> AgregarDetalleAsync(DetalleOrdenDTO detalle);
 
         Task<bool> ActualizarDetalleAsync(DetalleOrdenDTO detalle);

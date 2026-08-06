@@ -101,5 +101,23 @@ namespace Orders.API.BLL.Servicios
         {
             return precio > 0;
         }
+
+        public async Task<DetalleOrdenDTO?> ObtenerDetallePorOrdenIdAsync(int idOrden)
+        {
+            var entidad = await _repositorio.ObtenerDetallePorOrdenIdAsync(idOrden);
+
+            if (entidad == null)
+                return null;
+
+            return new DetalleOrdenDTO
+            {
+                IdDetalle = entidad.IdDetalle,
+                IdOrden = entidad.IdOrden,
+                IdProducto = entidad.IdProducto,
+                Cantidad = entidad.Cantidad,
+                PrecioUnitario = entidad.PrecioUnitario,
+                SubTotal = entidad.SubTotal
+            };
+        }
     }
 }

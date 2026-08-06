@@ -57,6 +57,28 @@ namespace Orders.API.Controllers
         }
 
         /// <summary>
+        /// Obtener el detalle asociado a una orden específica
+        /// </summary>
+        [HttpGet("orden/{idOrden}")]
+        [ProducesResponseType(typeof(DetalleOrdenDTO), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<DetalleOrdenDTO>> GetDetallePorOrden(int idOrden)
+        {
+            var detalle = await _detalleOrdenServicio.ObtenerDetallePorOrdenIdAsync(idOrden);
+
+            if (detalle == null)
+            {
+                return NotFound(new
+                {
+                    codigo = "DO05",
+                    mensaje = "No se encontró detalle para la orden indicada."
+                });
+            }
+
+            return Ok(detalle);
+        }
+
+        /// <summary>
         /// Agregar detalle a una orden
         /// </summary>
         [HttpPost(Name = "AgregarDetalleOrden")]
@@ -142,5 +164,6 @@ namespace Orders.API.Controllers
                 mensaje = "Detalle de orden eliminado correctamente."
             });
         }
+
     }
 }

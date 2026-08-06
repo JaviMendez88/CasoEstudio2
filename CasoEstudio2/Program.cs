@@ -1,3 +1,6 @@
+using CasoEstudio2.Services.Inventario;
+using CasoEstudio2.Services.Ordenes;
+
 namespace CasoEstudio2
 {
     public class Program
@@ -9,13 +12,27 @@ namespace CasoEstudio2
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            // Servicios de consumo de las APIs
+            builder.Services.AddHttpClient<IInventarioService, InventarioService>(client =>
+            {
+                var baseUrl = builder.Configuration["ApiSettings:InventoryApiBaseUrl"]
+                    ?? throw new InvalidOperationException("Falta configurar ApiSettings:InventoryApiBaseUrl.");
+                client.BaseAddress = new Uri(baseUrl);
+            });
+
+            builder.Services.AddHttpClient<IOrdenesService, OrdenesService>(client =>
+            {
+                var baseUrl = builder.Configuration["ApiSettings:OrdersApiBaseUrl"]
+                    ?? throw new InvalidOperationException("Falta configurar ApiSettings:OrdersApiBaseUrl.");
+                client.BaseAddress = new Uri(baseUrl);
+            });
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 

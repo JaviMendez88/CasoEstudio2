@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Inventory.API\\Inventory.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Orders.API\\Orders.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "CasoEstudio2\\CasoEstudio2.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

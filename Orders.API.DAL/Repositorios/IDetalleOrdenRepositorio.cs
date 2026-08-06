@@ -8,6 +8,8 @@ namespace Orders.API.DAL.Repositorios
 
         Task<DetalleOrden?> ObtenerDetallePorIdAsync(int id);
 
+        Task<DetalleOrden?> ObtenerDetallePorOrdenIdAsync(int idOrden);
+
         Task<bool> AgregarDetalleAsync(DetalleOrden detalleOrden);
 
         Task<bool> ActualizarDetalleAsync(DetalleOrden detalleOrden);
