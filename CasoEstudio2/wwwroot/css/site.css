@@ -89,6 +89,17 @@ main {
     font-family: var(--font-display);
 }
 
+.module-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 2px 8px;
+}
+
 /* ===== Botones: estilo sello de formulario ===== */
 .btn {
     border-radius: 2px;
