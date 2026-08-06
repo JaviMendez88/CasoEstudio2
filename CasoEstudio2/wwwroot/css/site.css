@@ -1,62 +1,270 @@
-body {
-    background: #f5f5f7;
-    color: #1d1d1f;
-    font-family: "Segoe UI",sans-serif;
+:root {
+    --paper: #F6F5F0;
+    --paper-raised: #FFFFFF;
+    --ink: #1C1B18;
+    --ink-soft: #6B6759;
+    --line: #DAD6CB;
+    --ledger-blue: #2C4870;
+    --stamp-amber: #C88A1E;
+    --ok-green: #3F6C4E;
+    --alert-rust: #B23A22;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
+html, body {
+    height: 100%;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 1.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+/* ===== Navbar: encabezado de manifiesto ===== */
 .navbar-apple {
-    background: white;
-    height: 72px;
-    border-bottom: 1px solid #e5e5e7;
-    backdrop-filter: blur(15px);
+    background: var(--ink);
+    height: 64px;
+    border-bottom: 3px solid var(--stamp-amber);
 }
 
 .navbar-brand {
-    font-size: 1.3rem;
-    letter-spacing: .3px;
+    color: var(--paper) !important;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .nav-link {
-    color: #4b4b4b !important;
-    margin-left: 20px;
-    transition: .25s;
+    color: rgba(246, 245, 240, .7) !important;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-left: 24px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
 }
 
     .nav-link:hover {
-        color: #000 !important;
+        color: var(--paper) !important;
+        border-bottom-color: var(--stamp-amber);
     }
 
-main {
-    min-height: 80vh;
+.navbar-toggler {
+    border-color: rgba(246, 245, 240, .3);
 }
 
-.card {
-    border: none;
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+main {
+    min-height: 75vh;
 }
+
+/* ===== Cards ===== */
+.card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--ledger-blue);
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+.card-title {
+    font-family: var(--font-display);
+}
+
+/* ===== Botones: estilo sello de formulario ===== */
+.btn {
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+    .btn:active {
+        transform: translateY(1px);
+    }
 
 .btn-primary {
-    background: #0071e3;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 20px;
+    background: var(--ledger-blue);
+    border: 1px solid var(--ledger-blue);
 }
 
     .btn-primary:hover {
-        background: #0062c4;
+        background: #213A5A;
+        border-color: #213A5A;
     }
 
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+    .btn-secondary:hover {
+        background: var(--line);
+    }
+
+.btn-warning {
+    background: var(--stamp-amber);
+    border-color: var(--stamp-amber);
+    color: #1C1B18;
+}
+
+    .btn-warning:hover {
+        background: #AD7714;
+        border-color: #AD7714;
+    }
+
+.btn-outline-secondary, .btn-outline-primary, .btn-outline-warning, .btn-outline-danger {
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ===== Tablas: hoja de control ===== */
 .table {
-    background: white;
-    border-radius: 18px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
     overflow: hidden;
 }
 
+    .table thead th {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: var(--paper);
+        border-bottom: 1px solid var(--line) !important;
+    }
+
+    .table td, .table th {
+        border-color: var(--line);
+        vertical-align: middle;
+    }
+
+/* Sin cebra: el manifiesto usa solo líneas finas, no franjas de color */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background: transparent;
+}
+
+/* Clase utilitaria opcional para columnas numéricas (precio, stock, IDs) */
+.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== Badges: etiquetas de estado ===== */
+.badge {
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.4em 0.55em;
+}
+
+    .badge.bg-success {
+        background: var(--ok-green) !important;
+    }
+
+    .badge.bg-secondary {
+        background: var(--ink-soft) !important;
+    }
+
+    .badge.bg-danger {
+        background: var(--alert-rust) !important;
+    }
+
+/* ===== Alertas ===== */
+.alert {
+    border-radius: 3px;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: #EAF1EB;
+    border-color: var(--ok-green);
+    color: #274934;
+}
+
+.alert-danger {
+    background: #F6E9E5;
+    border-color: var(--alert-rust);
+    color: #7A2A17;
+}
+
+.alert-warning {
+    background: #FBF1DD;
+    border-color: var(--stamp-amber);
+    color: #6E4A0C;
+}
+
+/* ===== Formularios ===== */
+.form-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.form-control, .form-select {
+    border-radius: 2px;
+    border: 1px solid var(--line);
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--ledger-blue);
+        box-shadow: 0 0 0 3px rgba(44, 72, 112, .15);
+    }
+
+/* ===== Accesibilidad: foco visible ===== */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ledger-blue);
+    outline-offset: 2px;
+}
+
+/* ===== Footer ===== */
 .footer-apple {
-    border-top: 1px solid #ddd;
-    padding: 30px;
+    border-top: 1px solid var(--line);
+    padding: 24px;
     text-align: center;
-    color: #888;
-    background: white;
+    color: var(--ink-soft);
+    background: var(--paper-raised);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
